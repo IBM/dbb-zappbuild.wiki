@@ -28,11 +28,11 @@ But it can be any other dependency, which cannot be obtained from the original s
 #### 2.1.1.1 Enable DependencyResolver to resolve the dependent file to upload to the build libraries
 In our scenario, we have next to the `cobol` folder a `db2bind` folder containing the db2bind member, which has the same name as the COBOL source. Please keep these rules and assumptions in mind when reviewing the below changes.
 
-![](https://github.ibm.com/GPARENT/zAppBuild-GP/blob/master/wiki-images/AddCustomDependency1.png)
+[[/images/AddCustomDependency1.png]]
 
 In the `Cobol.groovy` file add the below code to create a new logical dependency to the logical file, which allows the dependency resolver to resolve the EPSNBRVL.db2bind file.
 
-![](https://github.ibm.com/GPARENT/zAppBuild-GP/blob/master/wiki-images/AddCustomDependency2.png)
+[[/images/AddCustomDependency2.png]]
 
 **Adapt the change to your groovy script (here Cobol.groovy) :**
 ```
@@ -85,7 +85,7 @@ if(db2BindFile.exists()){
 ### 2.1.2. Configure the search path rules for the dependency and impact calculation
 In the file myApplication/application-conf/application.properties, a new rule needs to be added. For this example we will call it `db2BindDependencyRule`.
 
-![](https://github.ibm.com/GPARENT/zAppBuild-GP/blob/master/wiki-images/AddCustomDependency3.png)
+[[/images/AddCustomDependency3.png]]
 
 **Copy/Paste this code:**
 ```
@@ -101,7 +101,7 @@ To enable the DependencyResolver scenario, please add it to the ` cobol_resoluti
 
 Refer to https://github.com/IBM/dbb-zappbuild/blob/development/samples/application-conf/Cobol.properties#L11
 
-![](https://github.ibm.com/GPARENT/zAppBuild-GP/blob/master/wiki-images/AddCustomDependency4.png)
+[[/images/AddCustomDependency4.png]]
 
 **Copy/Paste this code:**
 ```
@@ -112,7 +112,7 @@ cobol_resolutionRules=[${copybookRule},${db2BindDependencyRule}]
 ```
 To enable the impact resolver add the db2BindDependencyRule to the impactResolutionRules in application.properties
 
-![](https://github.ibm.com/GPARENT/zAppBuild-GP/blob/master/wiki-images/AddCustomDependency5.png)
+[[/images/AddCustomDependency5.png]]
 
 **Copy/Paste this code:**
 ```
@@ -125,21 +125,21 @@ impactResolutionRules=[${copybookRule},${bmsRule},${linkRule},${propertyRule},${
 ### 2.2.1 Run a User Build to demo the new dependency 
 The above changes will add a new dependency, which can be displayed printing the logicalFile :
 
-![](https://github.ibm.com/GPARENT/zAppBuild-GP/blob/master/wiki-images/AddCustomDependency6.png)
+[[/images/AddCustomDependency6.png]]
  
 The DependencyResolver is now able to resolve the db2bind file and will upload it into the dependency dataset.
 
-![](https://github.ibm.com/GPARENT/zAppBuild-GP/blob/master/wiki-images/AddCustomDependency7.png)
+[[/images/AddCustomDependency7.png]]
  
 ### 2.2.2 Pipeline builds
 When scanning the application repository, you will see, that the logicalFile epsnbrvl.cbl now contains a new logical dependency to the db2bindmember :
 
-![](https://github.ibm.com/GPARENT/zAppBuild-GP/blob/master/wiki-images/AddCustomDependency8.png)
+[[/images/AddCustomDependency8.png]]
 
 When the db2bind member is changed, the impactBuild functionality in zAppBuild will detect the program and will rebuild it.
 
-![](https://github.ibm.com/GPARENT/zAppBuild-GP/blob/master/wiki-images/AddCustomDependency9.png)
-![](https://github.ibm.com/GPARENT/zAppBuild-GP/blob/master/wiki-images/AddCustomDependency10.png)
+[[/images/AddCustomDependency9.png]]
+[[/images/AddCustomDependency10.png]]
 
 # 3. Conclusion
 This recipe shows how zAppBuild can be adapted to manage new custom dependencies which the scanners do not detect. Depending on your scenario, it will probably be more complex.
